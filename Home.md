@@ -20,13 +20,13 @@ This is a demo .NET Core WebAPI project that showcases a full-fledged enterprise
 * ASP.NET Core 3.1
 * EntityFramework Core 3.1 (_ORM_)
 * Serilog (_Logging_)
+* XUnit (_Unit test_) & Moq (_Dependency mocking_)
 * AutoMapper (_Domain flattening and abstraction_)
 * FluentValidation (_Data Validation_)
 * Newtonsoft.Json (_Serialisation_)
 * MailKit (_SMTPClient_)
 * NSwag (_Swagger UI based on OpenAPI specifications_)
 * Hangfire (_Background job processing_)
-* XUnit (_Unit test_) & Moq (_Dependency mocking_)
 
 ## Disclaimer
 The choice of libraries and framework used is solely based on the author's preference and in no way suggests that one library is superior over another.
@@ -156,9 +156,9 @@ Package:
 Unit testing is made possible with the use of EFCore's `InMemory` database.
 
 Pros:
-* Systems under test that has a dependency on `DbContext` can be swapped and injected with `InMemory` database.
+* Systems under test that has a dependency on `DbContext` can be swapped and injected with an `InMemory` database.
 * Business logic can be tested upon different data that exist only in memory.
-* Moq enables dependencies that has an interface to be generated and setup on runtime without creating fake classes.
+* Moq enables dependencies that implements one or more interface to be generated and setup on runtime without creating fake classes.
 * Business logic can be isolated and tested with the mocking of dependencies that can return different outputs, e.g. HttpClient that returns dirty data or experiences down time, these are scenarios that are realistic yet unachievable through manual testing.
 * Existing business logic is solidified with the existence of unit tests, developers can proceed to change and refactor codes without fear of breaking existing logic.
 * If done right, this eliminates the need for regression almost entirely.
@@ -176,3 +176,15 @@ Packages:
 Pros:
 * A UI page detailing all the API endpoints and their expected json data can be served by appending `/swagger` at the end of the API base uri.
 * Enable the use of NSwagStudio to generate API consumption code for different client code, e.g. C#/Typescript client code and so on. (Not covered in this demo project).
+
+### Background job processing using Hangfire
+Packages:
+* `Install-Package Hangfire.AspNetCore`
+* `Install-Package Hangfire.SqlServer`
+
+This demo project only scratches the surface when it comes to the usage of this library, there are many other useful features that are yet to be explored.
+
+Pros:
+* Enables a long running job (e.g. sending Email using SmtpClient) to be ran independently in the background without delaying the completion of the WebAPI request.
+* Retry mechanism can be implemented for jobs with high risk of failure.
+* A UI dashboard is also available by appending `/hangfire` at the end of the API base uri to monitor jobs.
