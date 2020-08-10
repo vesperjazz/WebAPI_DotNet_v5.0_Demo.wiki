@@ -3,7 +3,7 @@ This is a demo .NET Core WebAPI project that showcases a full-fledged enterprise
 
 ## Prerequisites
 * Visual Studio 2019
-* SQL Server 2014
+* SQL Server 2014 and above
 
 ## Getting Started
 1. Install the latest [.NET Core SDK](https://dotnet.microsoft.com/download)
@@ -35,6 +35,12 @@ Much like in life, software engineering does not deal with absolutes, there is n
 
 ## Overview
 The following are included in the project for demonstration sake and are chosen to suitably provide enough information/context as to how each component work and complement each other in a real world scenario.
+
+### Design Patterns and Considerations
+* Use of Unit of Work pattern to regulate the repositories and manage each WebAPI request transaction.
+* Use of Repository pattern to encapsulate and remove duplicate query logic, the direct use of `DbContext` creates queries that are duplicated everywhere in the business logic, hence violating the DRY principle.
+* Dependency injection using ASP.NET Core's built in DI mechanism.
+* Use of Options pattern to provide related settings in a strongly typed class which is then injected to relevant service classes.
 
 ### Solution structuring using Onion Architecture
 The solution comprises of 3 major layers:
@@ -159,7 +165,7 @@ Pros:
 * Systems under test that has a dependency on `DbContext` can be swapped and injected with an `InMemory` database.
 * Business logic can be tested upon different data that exist only in memory.
 * Moq enables dependencies that implements one or more interface to be generated and setup on runtime without creating fake classes.
-* Business logic can be isolated and tested with the mocking of dependencies that can return different outputs, e.g. HttpClient that returns dirty data or experiences down time, these are scenarios that are realistic yet unachievable through manual testing.
+* Business logic can be isolated and tested with the mocking of dependencies that can return different outputs, e.g. `HttpClient` dependency that returns dirty data or experiences down time, these are scenarios that are realistic yet unachievable through manual testing.
 * Existing business logic is solidified with the existence of unit tests, developers can proceed to change and refactor codes without fear of breaking existing logic.
 * If done right, this eliminates the need for regression almost entirely.
 
@@ -169,13 +175,30 @@ Cons:
 
 ***
 
+### Infrastructure coverage using SmtpClient and HttpClient
+Packages:
+* `Install-Package MailKit`
+* `Install-Package System.Net.Http.Json`
+
+Microsoft recommends the `MailKit`'s `SmtpClient` package over the existing `SmtpClient` due to lack of support for modern protocols in current `SmtpClient`.
+
+The use of `HttpClient` is also demonstrated by the WeatherAPI endpoint that consumes a publicly available API by Singapore's NEA.
+
+There are multiple approach when using `HttpClient`, `IHttpClientFactory` or a strongly typed service class are injected with a pre-configured `HttpClient`. The solution uses the latter approach as the former approach requires the client to be created from the factory each time an API is to be called.
+
+Both these approaches eliminates the need to manage the lifetime of the `HttpClient` instance which might cause socket exhaustion if managed improperly.
+
+***
+
 ### Swagger UI using NSwag
 Packages:
 * `Install-Package NSwag.AspNetCore`
 
 Pros:
 * A UI page detailing all the API endpoints and their expected json data can be served by appending `/swagger` at the end of the API base uri.
-* Enable the use of NSwagStudio to generate API consumption code for different client code, e.g. C#/Typescript client code and so on. (Not covered in this demo project).
+* Enable the use of `NSwagStudio` to generate API consumption code for different client code, e.g. C#/Typescript client code and so on. (Not covered in this demo project).
+
+***
 
 ### Background job processing using Hangfire
 Packages:
@@ -185,6 +208,6 @@ Packages:
 This demo project only scratches the surface when it comes to the usage of this library, there are many other useful features that are yet to be explored.
 
 Pros:
-* Enables a long running job (e.g. sending Email using SmtpClient) to be ran independently in the background without delaying the completion of the WebAPI request.
+* Enables a long running job (e.g. sending Email using `SmtpClient`) to be ran independently in the background without delaying the completion of the WebAPI request.
 * Retry mechanism can be implemented for jobs with high risk of failure.
 * A UI dashboard is also available by appending `/hangfire` at the end of the API base uri to monitor jobs.
