@@ -107,6 +107,7 @@ Policy based authorization is used by providing a custom `RoleAuthorizationRequi
 Pros:
 * Secured authenticated endpoints.
 * Role based access to different API resources.
+* Custom authorization handler opens up the possibility of more versatile authorization mechanism as the handler class is susceptible to dependency injection, which makes data access possible during the authorization process.
 
 Cons:
 * The approach used does not leverage on ASP.NET Core's `IdentityUser`, but rather a self defined User/UserRole/Role tables which will take more time to understand, this is to provide more versatility and control over the authentication and authorization process.
@@ -142,3 +143,36 @@ Pros:
 Cons:
 * Many mapping profile classes need to be created.
 * Dependency on AutoMapper on the application layer.
+
+***
+
+### Unit Tests using XUnit and Moq
+Package:
+* `Install-Package xunit`
+* `Install-Package xunit.runner.visualstudio`
+* `Install-Package Moq`
+* `Install-Package Microsoft.EntityFrameworkCore.InMemory`
+
+Unit testing is made possible with the use of EFCore's `InMemory` database.
+
+Pros:
+* Systems under test that has a dependency on `DbContext` can be swapped and injected with `InMemory` database.
+* Business logic can be tested upon different data that exist only in memory.
+* Moq enables dependencies that has an interface to be generated and setup on runtime without creating fake classes.
+* Business logic can be isolated and tested with the mocking of dependencies that can return different outputs, e.g. HttpClient that returns dirty data or experiences down time, these are scenarios that are realistic yet unachievable through manual testing.
+* Existing business logic is solidified with the existence of unit tests, developers can proceed to change and refactor codes without fear of breaking existing logic.
+* If done right, this eliminates the need for regression almost entirely.
+
+Cons:
+* Developer needs to be well versed in certain design principles, e.g. dependency inversion and coding towards an abstraction.
+* The confusion may arise during unit test with the dependency of `InMemory` database injection, remember, the unit test is on the business logic, not the persistence framework!
+
+***
+
+### Swagger UI using NSwag
+Packages:
+* `Install-Package NSwag.AspNetCore`
+
+Pros:
+* A UI page detailing all the API endpoints and their expected json data can be served by appending `/swagger` at the end of the API base uri.
+* Enable the use of NSwagStudio to generate API consumption code for different client code, e.g. C#/Typescript client code and so on. (Not covered in this demo project).
