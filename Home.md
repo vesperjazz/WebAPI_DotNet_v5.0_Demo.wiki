@@ -30,6 +30,7 @@ This is a demo .NET Core WebAPI project that showcases a full-fledged enterprise
 
 ## Disclaimer
 The choice of libraries and framework used is solely based on the author's preference and in no way suggests that one library is superior over another.
+
 Much like in life, software engineering does not deal with absolutes, there is no best choice, only the most suitable choice.
 
 ## Purpose
