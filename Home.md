@@ -43,12 +43,17 @@ The following are included in the project for demonstration sake and are chosen 
 * Use of Options pattern to provide related settings in a strongly typed class which is then injected to relevant service classes.
 
 ### Solution structuring using Onion Architecture
+
+<img align="right" src="https://user-images.githubusercontent.com/8641959/90036830-0b6d4f00-dcf6-11ea-9aae-88374941ba04.png" width="300">
+
 The solution comprises of 3 major layers:
 * Domain (_POCO classes that defines the database tables, relationships and constraints_)
 * Application (_Interfaces and implementations for all business logic, interfaces for persistence and infrastructure_)
 * Presentation/Infrastructure/Unit Test (_UI, infrastructure and persistence implementations_)
 
 The dependency relationship points inwards like a layered onion, with **Domain** being the inner most layer, followed by the **Application** layer, then the **Presentation/Infrastructure/Unit Test** layer.
+
+The red arrow in the diagram indicates the dependency relationship. The outer most layer can depend on any layer that it encapsulates, not just its immediate layer.
 
 Pros:
 * Benefits of this approach is that the external dependency **Presentation/Infrastructure/Unit Test** (outer most layer), can be easily swapped with another implementation without affecting the Application layer, as the business logic has no dependency on the outer layer.
