@@ -6,14 +6,14 @@ This is a demo .NET Core WebAPI project that showcases a full-fledged enterprise
 * SQL Server 2014 and above
 
 ## Getting Started
+
+<img align="right" src="https://user-images.githubusercontent.com/8641959/90038561-2771f000-dcf8-11ea-8d8a-e74a24d3a0f0.png" width="550"/>
+
 1. Install the latest [.NET Core SDK](https://dotnet.microsoft.com/download)
-2. Open the solution using Visual Studio 2019
+2. Open the solution using Visual Studio 2019.
 3. Under the **Presentation** folder, set **WebAPI_DotNetCore_Demo** as the startup project.
-4. Under the same project, open **appsettings.json**, under the **ConnectionStrings** section, edit the connection string to your SQL Server's instance credentials.
-5. Run the solution as console as shown below (to see logs during execution)
-
-![](https://i.ibb.co/1bxsgPj/Web-APIDemo-Run-As-Console.png)
-
+4. Under the same project, open **appsettings.json**, under the **ConnectionStrings** section, edit the connection string to your SQL Server instance's credentials.
+5. Run the solution as console as shown by the image to the right (to see logs during execution).
 6. Enjoy!
 
 ## Technologies
