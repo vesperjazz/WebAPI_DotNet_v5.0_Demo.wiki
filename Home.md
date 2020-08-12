@@ -142,7 +142,7 @@ Cons:
 ***
 
 ### Data Mapping using AutoMapper
-Package:
+Packages:
 * `Install-Package AutoMapper.Extensions.Microsoft.DependencyInjection`
 
 Pros:
@@ -158,7 +158,7 @@ Cons:
 ***
 
 ### Unit Tests using XUnit and Moq
-Package:
+Packages:
 * `Install-Package xunit`
 * `Install-Package xunit.runner.visualstudio`
 * `Install-Package Moq`
