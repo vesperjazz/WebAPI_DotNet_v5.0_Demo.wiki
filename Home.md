@@ -17,8 +17,8 @@ This is a demo .NET Core WebAPI project that showcases a full-fledged enterprise
 6. Enjoy!
 
 ## Technologies
-* ASP.NET Core 3.1
-* EntityFramework Core 3.1 (_ORM_)
+* ASP.NET 5.0
+* EntityFramework Core 5.0 (_ORM_)
 * Serilog (_Logging_)
 * XUnit (_Unit test_) & Moq (_Dependency mocking_)
 * AutoMapper (_Domain flattening and abstraction_)
